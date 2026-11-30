@@ -43,8 +43,8 @@ void setup()
     dataRow++; // -- move onto next row
   }
   
-
-
+  
+/**
   // -- read freelanceData row to create onject
   int dataRow = 0;
 
@@ -102,6 +102,7 @@ void setup()
     // -- move onto next row
     dataRow++;
   }
+  **/
 }
 
 
