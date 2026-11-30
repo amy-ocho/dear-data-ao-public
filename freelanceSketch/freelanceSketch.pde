@@ -1,9 +1,10 @@
 // -- freelanceData map sketch //<>// //<>//
 // -- holds freelanceData file
-String[] freelanceShiftRows; // -- array to hold
+String[] freelanceShiftRows, rotaRows; // -- array to hold
 
 // -- holds ShiftClass objects
 ArrayList<Shift> shifts = new ArrayList<Shift>();
+ArrayList<Rota> rotas = new ArrayList<Rota>();
 
 // -- holds upper/lower bounds for evp/hazard level
 float lowEVP = 400;
@@ -20,41 +21,28 @@ void setup()
   smooth();
   
   cohoImg = loadImage("cohozuna.jpg");
-  //cohoImg.filter(BLUR, 6);
-  //cohoImg.filter(THRESHOLD, 0.4);
+
   image(cohoImg,0,0);
   
-  fill(0);
-// border point 1
-  //circle(325, height, 10);
-  // border point 2
-  //circle(275, 450, 10);
-  // border point 3
-  //circle(272, 215, 10);
+  // load rotaData into sketch
+  rotaRows = loadStrings("rotaData.csv");
   
-  //fill(0,255,0);
-  //circle(980, height, 10);
-  //fill(0,0,255);
-  //circle(780, height-200,10);
-  //circle(568, 270, 10);
+  int dataRow = 0;
+  for (String rotaRow : rotaRows) {
+    if (dataRow > 0) { //-- ignores header
+      String[] rowStats = split(rotaRow, ",");
+      
+      float rota = float(rowStats[0]);
+      int difficulty = int(rowStats[1]);
+      float rating = float(rowStats[2]);
+      float frequency = float(rowStats[3]);
+      
+      Rota r = new Rota(rota, difficulty, rating, frequency); // -- creating rota object from data
+      rotas.add(r); // -- adding to rota object array
+    }
+    dataRow++; // -- move onto next row
+  }
   
-
-  // draw point
-
-  //cohoImg = loadImage("cohozuna.jpg");
-  //image(cohoImg, 0, 0);
-
-  // pointalising
-  //int pointillise = 16;
-
-
-  // -- coho range from imgB[0]
-  //loadThreshCoho(); // -- load image
-  //// -- img invisible
-  //tint(255,255);
-  //findBrightness(); // -- find pixel brightness
-  //drawBody(); // -- draw points on body
-
 
 
   // -- read freelanceData row to create onject
