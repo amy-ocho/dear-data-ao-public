@@ -3,8 +3,7 @@ class Rota {
   float shift;    // shift number in rota
   float firstShift, lastShift;    // number of first and last shift in each rota
   float rotaStart, rotaEnd;    // start and end of each rota space on sketch 
-  float x; 
-  float y;  // x and y Coord on sketch
+  float x, y;  // x and y Coord on sketch
   
   Rota(float shift) {
     this.shift = shift;
