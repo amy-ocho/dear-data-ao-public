@@ -1,4 +1,4 @@
-// -- displaying and interactig with 100 freelance shifts //<>// //<>// //<>// //<>//
+// -- displaying and interactig with 100 freelance shifts  //<>//
 PImage mapEgg, paintEgg; // -- map difficulty
 ArrayList<MapEgg> mapEggs; // -- for valid map shapes
 
@@ -9,6 +9,7 @@ float mapMax = 7; // -- random max doesnt include
 
 float paintMax = 4;
 boolean isWon = true;
+boolean isBlocked = false;
 
 void setup() {
   size(1000, 720);
@@ -42,22 +43,26 @@ void draw() {
 
   float currentMap = 1 + (random(mapMin, mapMax)/10);
   int currentPaint = int(random(paintMax));
-  int currentWon = int(random(2)); 
-
+  int currentWon = int(random(3)); 
   if (currentWon == 1) {
     // -- shift won so isWon value remains true
-  } else {
+    isBlocked = false;
+  } else if (currentWon == 0){
     // -- shift loss so isWon is false
+    // -- adding blocked to keep them separate, with data this can be removed
     isWon = false;
+    isBlocked = false;
+  } else if (currentWon == 2) {
+    isBlocked = true;  
   }
-
-  MapEgg nm = new MapEgg(random(width), random(height), 13*currentMap, currentPaint, boolean(currentWon));
+  
+  MapEgg nm = new MapEgg(random(width), random(height), 13*currentMap, currentPaint, boolean(currentWon), isBlocked);
 
 
   if (nm.isValidEgg(nm)) {
     // -- displaying egg one at a time
     nm.display(); // -- draws if valid
-    mapEggs.add(nm); //<>// //<>//
+    mapEggs.add(nm);  //<>//
     success +=1;
 
     if (success == 100) {
