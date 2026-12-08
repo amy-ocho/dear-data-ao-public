@@ -1,40 +1,62 @@
 class MapEgg { //<>//
-  PImage mapEgg, paintEgg;
+  PImage mapEgg, paintEgg, ratingBlur, ratingEgg;
   float x, y, r;
   float paint;
   boolean won;
-  color lostColour;
+  color eggColour;
+  int eggTint;
+  
   int margin = 10; // -- margin
+
 
   MapEgg(float x, float y, float r, float paint, boolean won) {
     mapEgg = loadImage("goldenEgg.png");
     paintEgg = loadImage("powerEgg.png");
-    lostColour = color(255, 231, 206);
 
     this.x = x;
     this.y = y;
     this.r = r;
     this.paint = paint;
     this.won = won;
-  }
 
-  void display() {
+    // -- construcitng win/loss colours. variables
     // -- displaying egg
     if (won == true) {
       // -- egg coloured normally for won games
-      noTint();
-      image(mapEgg, x, y, 2*r, 2*r);
+      eggTint = 255;
     } else if (won == false) {
-      // -- egg is white for games lost
-      fill(lostColour);
+      // -- egg is brighter/darker for games lost/ blocked
+      eggTint = 170;
+      eggColour = color(255, 236, 216);
+    }
+  }
+
+  void display() {
+    // -- displaying eggs with won value
+    if (won == false) {
+      noStroke();
+      fill(eggColour);
       ellipse(x+r, y+r, 2*r, 2*r); // -- makes mapEgg appear brighter
 
-      tint(255, 175);
+      tint(255, eggTint);
+      image(mapEgg, x, y, 2*r, 2*r);
+      // -- take snapshot of current graphics
+    } else {
+      tint(255, eggTint);
       image(mapEgg, x, y, 2*r, 2*r);
     }
 
+    //fill(255);
+    //ellipse(x+r, y+r, 2*r, 2*r);
+
+    //filter(BLUR, 6); // -- blur stops after this
+
+
+    // -- image goes here
+
+    // -- take snapshot of current graphics
+
     // -- paintedWalls - 0-3 powerEggs based on given value
-    noStroke();
     if (paint == 0) {
       // -- no eggs if paint val is 0
     } else if (paint >= 1) {
@@ -53,6 +75,7 @@ class MapEgg { //<>//
       }
     }
   }
+
 
   /** code by Manohar Vanga, edited by Amy Ochonogor
    https://sighack.com/post/circle-packing-using-stochastic-search **/
