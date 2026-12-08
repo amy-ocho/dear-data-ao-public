@@ -18,14 +18,9 @@ float mapMin = 1;
 float mapMax = 7; // -- random max doesnt include 
 
 float paintMax = 4;
+boolean isWon = true;
 
 void draw() {
-  // -- displaying egg one at a time
-  float currentMap = 1 + (random(mapMin, mapMax)/10);
-  int currentPaint = int(random(paintMax)); //<>//
-  
-  MapEgg nm = new MapEgg(random(width), random(height), 13*currentMap, currentPaint); //<>//
-  
   // -- TODO: make imageLoaded/ isDrawable method
   // -- checking mapEgg loaded properly
   if (mapEgg.width == 0) {
@@ -44,10 +39,25 @@ void draw() {
   } else {
     // -- image ready and can be drawn 
   }
+  
+  float currentMap = 1 + (random(mapMin, mapMax)/10);
+  int currentPaint = int(random(paintMax));
+  int currentWon = int(random(2)); //<>//
+   
+  if (currentWon == 1) {
+    // -- shift won so isWon value remains true
+  } else {
+    // -- shift loss so isWon is false
+    isWon = false;
+  }
+  
+  MapEgg nm = new MapEgg(random(width), random(height), 13*currentMap, currentPaint, boolean(currentWon));
+  
 
   if (nm.isValidEgg(nm)) {
+    // -- displaying egg one at a time
     nm.display(); // -- draws if valid
-    mapEggs.add(nm);
+    mapEggs.add(nm); //<>// //<>//
     success +=1;
 
     if (success == 100) {
