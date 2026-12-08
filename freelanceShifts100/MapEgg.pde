@@ -32,7 +32,7 @@ class MapEgg { //<>//
       tint(255, 175);
       image(mapEgg, x, y, 2*r, 2*r);
     }
-    
+
     // -- paintedWalls - 0-3 powerEggs based on given value
     noStroke();
     if (paint == 0) {
@@ -53,8 +53,9 @@ class MapEgg { //<>//
       }
     }
   }
-  
-  
+
+  /** code by Manohar Vanga, edited by Amy Ochonogor
+   https://sighack.com/post/circle-packing-using-stochastic-search **/
   // -- eggs touching any valid eggs
   boolean collides(MapEgg m) {
     // -- returns result of if colliding w other egg
