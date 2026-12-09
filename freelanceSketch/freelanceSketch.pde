@@ -1,65 +1,65 @@
-// -- freelanceData map sketch //<>//
-PImage smallFry, cohozuna, goldenEgg, powerEgg;
+// -- displaying and interactig with 100 freelance shifts  //<>// //<>//
+PImage shiftEgg, paintEgg; // -- map difficulty
 
-ArrayList<PowerEgg> powerEggs; // -- stores data points as powerEggs to be drawn
+// -- stores freelanceData
+String[] shifts;
+ArrayList<ShiftEgg> shiftEggs; // -- for objects
+int shiftMargin = 10; // -- margin for data points
 
-// -- margin between each powerEgg/ dataPoint
-float eggMargin = 10;
-
-String[] shifts; // -- stores freelanceData rows
-
-void setup()
-{
-  size (900, 700);
-  frameRate(8); // -- for making powerEgg move
+void setup() {
+  size(1200, 720);
+  background(0);
   smooth();
-  
 
-  // smallFry as background
-  smallFry = loadImage("smallFry.png");
-  // -- displaying smallFry across canvas
-  for (int x = 0; x <= width; x+= 256) {
-    for (int y = 0; y <= height; y+= 256) { // -- 256x256 pixels
-      tint(100);
-      image(smallFry, x, y);
-    }
-  }
+  paintEgg = requestImage("powerEgg.png");
 
-  // -- power eggs for data points
-  powerEgg = loadImage("goldenEgg.png");
-  powerEggs = new ArrayList<PowerEgg>();
-
-  // -- golden egg to hold powerEgg/dataPoints
-  goldenEgg = loadImage("goldenEgg2.png");
-  imageMode(CENTER);
-  noTint();
-  image(goldenEgg, width/2, height/2, 600, 600);
-
-
-  // -- loading in and iterating through freelanceData
+  shiftEgg = requestImage("goldenEgg.png");
   shifts = loadStrings("freelanceData.csv");
+  shiftEggs = new ArrayList<ShiftEgg>();
 
-  int shiftRow = 0;
+  float shiftRow = 0;
+  // -- loading data in and collecting variable values
   for (String shift : shifts) {
     if (shiftRow > 0) { // -- skips first row
       String[] stats = split(shift, ",");
       float map = float(stats[1]);
-      float evp = float(stats[3]);
-      float hazard = float(stats[4]);
-      
-      PowerEgg newEgg = new PowerEgg(random(width), random(height), 10, map, evp, hazard);
-      
-      while (newEgg.isValidPowerEgg(newEgg) == false) { // -- retries until egg position is valid
-        newEgg = new PowerEgg(random(width), random(height), 10, map, evp, hazard);
+      float paint = float(stats[5]);
+      boolean won = boolean(stats[6]); //<>//
+      float block = float(stats[14]);
+
+      ShiftEgg newShift = new ShiftEgg(random(width), random(height), 13 * (1 +(map/10)), paint, won, block);
+      while (newShift.isValidShift(newShift) == false) {
+        // -- new coords until valid
+        newShift = new ShiftEgg(random(width), random(height), 13 * (1 + (map/10)), paint, won, block);
       }
-      
-      newEgg.draw();
-      powerEggs.add(newEgg);
+      shiftEggs.add(newShift);
+      // -- adds to shiftEggs object array when valid
     }
-      shiftRow++;
+    shiftRow++;
   }
 }
 
 void draw() {
-  println(frameCount);
+  // -- TODO: make imageLoaded/ isDrawable method
+  // -- checking mapEgg loaded properly
+  if (shiftEgg.width == 0) {
+    // -- image not loaded, doesn't start drawing
+  } else if (shiftEgg.width == -1) {
+    // -- error occured during loading
+  } else {
+    // -- image ready and can be drawn
+  }
+
+  // -- checking powerEgg loaded properly
+  if (paintEgg.width == 0) {
+    // -- image not loaded, doesn't start drawing
+  } else if (paintEgg.width == -1) {
+    // -- error occured during loading
+  } else {
+    // -- image ready and can be drawn
+  }
+
+  for (ShiftEgg s: shiftEggs) {
+    s.display();
+  }
 }
