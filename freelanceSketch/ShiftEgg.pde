@@ -1,10 +1,9 @@
 class ShiftEgg {
-  PImage shiftEgg, paintEgg, ratingBlur, ratingEgg;
+  PImage shiftEgg, paintEgg;
   float x, y, r;
   float paint, block;
   boolean won;
   color eggColour, blockColour;
-  int eggTintColour;
 
   ShiftEgg(float x, float y, float r, float paint, boolean won, float block) {
     shiftEgg = requestImage("goldenEgg.png");
@@ -16,29 +15,35 @@ class ShiftEgg {
     this.paint = paint;
     this.won = won;
     this.block = block;
-    
-    eggTintColour = 255;
 
     // -- initialising visualisation variables
-    if (won == true && block == 0)  {
-      eggColour = 255;
+    if (won == true && block == 0) {
+      eggColour =  color(255, 164, 26);
       // -- egg coloured normally for won games
     } else if (won == false) {
       eggColour = color(61, 108, 93);
     } else if (block > 0) {
       eggColour = color(30, 33, 39);
     }
-    
+
     // -- determining how to draw power eggs based on paint
-   
   }
 
   void display() {
-    tint(eggColour, eggTintColour);
+    noStroke();
+    ellipseMode(CENTER);
+    fill(eggColour, 90);
+    ellipse(x+r, y+r, 2*r+5, 2*r+5);
+
     image(shiftEgg, x, y, 2*r, 2*r);
     paintEggs(paint);
+
+    noStroke();
+    ellipseMode(CENTER);
+    fill(eggColour, 10);
+    ellipse(x+r, y+r, 2*r+5, 2*r+5);
   }
-  
+
   void paintEggs(float paint) {
     if (paint == 0) {
       // -- no eggs if paint val is 0
@@ -57,7 +62,6 @@ class ShiftEgg {
         }
       }
     }
-    
   }
 
   /** code by Manohar Vanga, edited by Amy Ochonogor
@@ -73,9 +77,6 @@ class ShiftEgg {
 
   // -- testing incoming egg against existing eggs
   boolean isValidShift(ShiftEgg newShift) {
-    if (dist(newShift.x, newShift.y, width/2, height/2) > 350) {
-      return false; // -- not in shape area
-    }
 
     for (ShiftEgg s : shiftEggs) {
       if (newShift.collides(s)) {
