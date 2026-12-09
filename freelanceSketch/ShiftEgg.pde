@@ -1,84 +1,87 @@
 class ShiftEgg {
-  // -- stores all data elements as one object and checks where is valid to place them
-  float x, y, r, map, paintSize;
-  int paint;
-  PowerEgg egg; // -- gets egg size
-  PaintedWall wall; // -- gets powerEgg coords
+  PImage shiftEgg, paintEgg, ratingBlur, ratingEgg;
+  float x, y, r;
+  float paint, block;
+  boolean won;
+  color eggColour, blockColour;
+  int eggTintColour;
 
-  // -- constructor for valid x & y
-  ShiftEgg(float x, float y, float r, float map, int paint, float eggSize) {
+  ShiftEgg(float x, float y, float r, float paint, boolean won, float block) {
+    shiftEgg = requestImage("goldenEgg.png");
+    paintEgg = requestImage("powerEgg.png");
+
     this.x = x;
     this.y = y;
     this.r = r;
-    this.map = map;
     this.paint = paint;
-    this.paintSize = eggSize;
+    this.won = won;
+    this.block = block;
+    
+    eggTintColour = 255;
 
-    egg = new PowerEgg(r, map); // -- gets egg size
-    wall = new PaintedWall(paint, eggSize); // -- gets powerEgg coords
+    // -- initialising visualisation variables
+    if (won == true && block == 0)  {
+      eggColour = 255;
+      // -- egg coloured normally for won games
+    } else if (won == false) {
+      eggColour = color(61, 108, 93);
+    } else if (block > 0) {
+      eggColour = color(30, 33, 39);
+    }
+    
+    // -- determining how to draw power eggs based on paint
+   
+  }
+
+  void display() {
+    tint(eggColour, eggTintColour);
+    image(shiftEgg, x, y, 2*r, 2*r);
+    paintEggs(paint);
   }
   
-  // -- constructor for finding valid x & y
-  ShiftEgg(float x, float y, float r) {
-    this.x = x;
-    this.y = y;
-    this.r = r;
+  void paintEggs(float paint) {
+    if (paint == 0) {
+      // -- no eggs if paint val is 0
+    } else if (paint >= 1) {
+      // -- draws first egg if paint is 1
+      tint(255, 170);
+      image(paintEgg, x+(r*1.25), y+5+(r*1.25), r/1.25, r/1.25);
+
+      if (paint >= 2) {
+        // -- first & second powerEgg if paint is 2
+        image(paintEgg, x+5+(r*1.25), y+(r*1.25), r/1.25, r/1.25);
+
+        if (paint == 3) {
+          // -- all 3 powerEggs if paint is 3
+          image(paintEgg, x+6+(r*1.25), y+6+(r*1.25), r/1.25, r/1.25);
+        }
+      }
+    }
+    
   }
 
-  void draw() {
-    egg.display(x, y);
-    wall.display(x, y);
-  }
-
-  // -- checking if egg is coliding with others
-  boolean collides(ShiftEgg e) {
-    if (dist(x, y, e.x, e.y) < (r + e.r + eggMargin)) {
-      return true;
+  /** code by Manohar Vanga, edited by Amy Ochonogor
+   https://sighack.com/post/circle-packing-using-stochastic-search **/
+  // -- eggs touching any valid eggs
+  boolean collides(ShiftEgg s) {
+    // -- returns result of if colliding w other egg
+    if (dist(x, y, s.x, s.y) < (r + s.r + shiftMargin)) {
+      return true; // -- distance between centres is less than sum of radii
     }
     return false;
   }
 
-  // -- checking if egg can be drawn
-  boolean isValidPowerEgg(ShiftEgg newEgg) {
-    if (dist(newEgg.x, newEgg.y, width/2, height/2) > 300) {
-      return false;
-    } // -- checks if egg is outside of goldenEgg
+  // -- testing incoming egg against existing eggs
+  boolean isValidShift(ShiftEgg newShift) {
+    if (dist(newShift.x, newShift.y, width/2, height/2) > 350) {
+      return false; // -- not in shape area
+    }
 
-    for (ShiftEgg e : shiftEggs) {
-      if (newEgg.collides(e)) {
-        return false;
+    for (ShiftEgg s : shiftEggs) {
+      if (newShift.collides(s)) {
+        return false; // -- false if incoming m touches existing egg
       }
     }
-    return true; // -- egg is valid if inside goldenEgg and not coliding with other eggs
+    return true;
   }
 }
-
-// -- future methods for plotting and validating
-/**
- // -- holding upper and lower bounds of expected hazard level for evp
- float[] IDV1 = {367, 465, 233.0, 253.0}; // [0]&[1] evp, [2]&[3] hazardLevel
- float[] IDV2 = {466, 532, 253.2, 266.4};
- float[] IDV3 = {533, 598, 266.6, 279.6};
- float[] IDV4 = {599, 698, 279.8, 299.6};
- 
- // -- coordinates for animating powerEgg
- float xPos = x-r*map;
- float yPos = y-r*map;
- float sSize = 2*r*map;
- 
- float shakeCorners[] = {xPos, yPos,
- xPos+sSize, yPos,
- xPos+sSize, yPos+sSize,
- xPos, yPos+sSize};
- 
- PowerEgg(float x, float y, float r, float map, float evp, float hazard, float paint) {
- this.x = x;
- this.y = y;
- this.r = r;
- this.map = 1 + map/10;
- this.evp = evp;
- this.hazard = hazard;
- this.paint = paint;
- }
- 
- **/

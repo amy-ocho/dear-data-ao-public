@@ -1,26 +1,43 @@
-// -- displaying and interactig with 100 freelance shifts  //<>//
-PImage mapEgg, paintEgg; // -- map difficulty
+// -- displaying and interactig with 100 freelance shifts  //<>// //<>// //<>//
+PImage shiftEgg, paintEgg; // -- map difficulty
 ArrayList<MapEgg> mapEggs; // -- for valid map shapes
 
-int success = 0; // -- 100 dataPoints
-// -- varying based on map
-float mapMin = 1;
-float mapMax = 7; // -- random max doesnt include
-
-float paintMax = 4;
-boolean isWon = true;
-boolean isBlocked = false;
+// -- stores freelanceData
+String[] shifts;
+ArrayList<ShiftEgg> shiftEggs; // -- for objects
+int shiftmargin = 10; // -- margin for data points
 
 void setup() {
   size(1000, 720);
   background(0);
   smooth();
 
-  mapEgg = requestImage("goldenEgg.png");
+  shiftEgg = requestImage("goldenEgg.png");
+  shift = loadStrings("freelanceData.csv");
+  shiftEggs = new ArrayList<ShiftEgg>();
+  
+  // -- loading data in and collecting variable values
+  for (String shift : shifts) {
+    if (shiftRow > 0) { // -- skips first row
+      String[] stats = split(shift, ",");
+      float map = float(stats[1]);
+      float evp = float(stats[3]);
+      boolean won = boolean(stats[6]);
+      float block = float(stats[15]); 
+      
+      ShiftEgg newShift = new shiftEgg(random(width), random(height), shiftMargin, map, evp, won, block);
+      while (shiftEgg.isValidEgg(newShift) == false) {
+        // -- new coords until valid 
+        newShift = new shiftEgg(random(width), random(height), shiftMargin, map, evp, won, block);
+      }
+  
+  
+  
   paintEgg = requestImage("powerEgg.png");
-
   mapEggs = new ArrayList<MapEgg>();
+  
 }
+
 void draw() {
   // -- TODO: make imageLoaded/ isDrawable method
   // -- checking mapEgg loaded properly
