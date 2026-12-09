@@ -1,4 +1,4 @@
-class MapEgg { //<>//
+class ShiftEgg { //<>//
   PImage mapEgg, paintEgg, ratingBlur, ratingEgg;
   float x, y, r;
   float paint;
@@ -6,10 +6,9 @@ class MapEgg { //<>//
   color eggColour, blockColour;
   int eggTint, eggColourAlpha, eggTintColour;
 
-  int margin = 10; // -- margin
 
 
-  MapEgg(float x, float y, float r, float paint, boolean won, boolean block) {
+  ShiftEgg(float x, float y, float r, float paint, boolean won, boolean block) {
     mapEgg = loadImage("goldenEgg.png");
     paintEgg = loadImage("powerEgg.png");
 
